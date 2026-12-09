@@ -105,25 +105,46 @@ footer_page(sec)
 st=doc.styles["Normal"]; st.font.name=BODY; st.font.size=Pt(10.5)
 st.element.rPr.rFonts.set(qn("w:eastAsia"),BODY)
 
-# ================= 封面 =================
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(2); p.paragraph_format.line_spacing=1.0
-p.add_run().add_picture(LOGO,width=Cm(8.2))
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(16); p.paragraph_format.line_spacing=1.0
+# ================= 封面（学院模板） =================
+p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(0); p.paragraph_format.line_spacing=1.0
+p.add_run().add_picture(LOGO,width=Cm(7.4))
+p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(20); p.paragraph_format.line_spacing=1.0
 style_run(p.add_run("2026—2027 学年（1）学期"),BODY,15)
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(10); p.paragraph_format.line_spacing=1.2
-style_run(p.add_run("《商务智能》课程期末大作业"),BODY,15,True)
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(26); p.paragraph_format.line_spacing=1.35
-style_run(p.add_run("跨境电商选品与"),BODY,20,True)
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(2); p.paragraph_format.line_spacing=1.35
-style_run(p.add_run("商品生命周期分析助手"),BODY,20,True)
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(8); p.paragraph_format.line_spacing=1.0
-style_run(p.add_run("题目 G｜跨境电商选品与商品生命周期分析助手"),BODY,11,False,GREY)
+p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(14); p.paragraph_format.line_spacing=1.15
+style_run(p.add_run("大作业名称： 题目 G 跨境电商选品与商品生命周期分析助手"),BODY,13.5,True)
 for key,val in [("姓　　名","彭文茜"),("年　　级","24 级"),("专业班级","24 级电商（商务智能方向）班"),("学　　号","202471019"),("指导教师","孙智广")]:
-    p=doc.add_paragraph(); p.paragraph_format.space_before=Pt(12); p.paragraph_format.first_line_indent=Cm(4.6); p.paragraph_format.line_spacing=1.0
-    style_run(p.add_run(key+"："),BODY,13)
-    r=p.add_run(val); style_run(r,BODY,13); r.font.underline=True
-p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(38); p.paragraph_format.line_spacing=1.0
-style_run(p.add_run("2026 年 12 月"),BODY,12)
+    p=doc.add_paragraph(); p.paragraph_format.space_before=Pt(13); p.paragraph_format.left_indent=Cm(4.4); p.paragraph_format.line_spacing=1.0
+    style_run(p.add_run(key+"："),BODY,13.5)
+    r=p.add_run("　"+val+"　"); style_run(r,BODY,13.5); r.font.underline=True
+# 评分表
+p=doc.add_paragraph(); p.paragraph_format.space_before=Pt(22); p.paragraph_format.line_spacing=1.0
+t=doc.add_table(rows=8,cols=4); t.style="Table Grid"; t.alignment=WD_TABLE_ALIGNMENT.CENTER; t.autofit=False
+widths=[Cm(6.2),Cm(3.4),Cm(3.2),Cm(3.2)]
+for row in t.rows:
+    for c,w in zip(row.cells,widths): c.width=w
+hdr=["评分标准","各项标准满分","学生得分","总分"]
+for i,x in enumerate(hdr):
+    c=t.rows[0].cells[i]; c.text=""
+    pp=c.paragraphs[0]; pp.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    style_run(pp.add_run(x),BODY,9.5,True)
+crit=[("数据/文档预处理","15"),("规则/口径设计","15"),("应用实现与调优","25"),("评测与分析","20"),("报告结构与表达","15"),("创新性与业务价值","10")]
+for j,(a,b) in enumerate(crit,start=1):
+    for i,x in enumerate([a,b,"",""]):
+        c=t.rows[j].cells[i]; c.text=""
+        pp=c.paragraphs[0]; pp.alignment=WD_ALIGN_PARAGRAPH.LEFT if i==0 else WD_ALIGN_PARAGRAPH.CENTER
+        style_run(pp.add_run(x),BODY,9.2)
+# 总分列纵向合并
+t.cell(0,3).merge(t.cell(6,3))
+# 备注行：前格“备注”，后三格合并
+m=t.rows[7].cells[0].merge(t.rows[7].cells[3]); m.text=""
+pp=m.paragraphs[0]; pp.alignment=WD_ALIGN_PARAGRAPH.LEFT
+style_run(pp.add_run("备注："),BODY,9.2,True)
+style_run(pp.add_run("如有大段抄袭或雷同文章均为不合格"),BODY,8.8)
+for row in t.rows[:7]:
+    row.height=Cm(0.68)
+t.rows[7].height=Cm(0.72)
+p=doc.add_paragraph(); p.paragraph_format.space_before=Pt(4); p.paragraph_format.line_spacing=1.0
+style_run(p.add_run("注：评分标准和各项标准满分仅供教师参考"),BODY,9)
 doc.add_page_break()
 
 # ================= 目录 =================
