@@ -1,0 +1,109 @@
+{
+  "raw_counts": {
+    "products": 61,
+    "sales": 5772,
+    "returns": 402,
+    "inventory": 720,
+    "fx": 2097,
+    "ext_sales": 953,
+    "fx_ext": 270
+  },
+  "sales_dup_sale_id": 0,
+  "sales_rows_after_dedup": 5772,
+  "sales_date_range": [
+    "2025-06-01",
+    "2026-11-30"
+  ],
+  "platforms": {
+    "Shopee-SG": 1939,
+    "TikTokShop-UK": 1923,
+    "Amazon-US": 1910
+  },
+  "currencies": {
+    "SGD": 1939,
+    "GBP": 1923,
+    "USD": 1910
+  },
+  "zero_unit_rows": 3,
+  "ad_gt_rev_rows": 142,
+  "ad_gt_rev_share": 0.0246,
+  "fx_missing_sales": 0,
+  "returns_rows": 402,
+  "returns_unique_sales": 390,
+  "return_dup_sale_ids": 11,
+  "over_return_sales": 11,
+  "over_return_units": 53.0,
+  "return_units_raw": 2859,
+  "return_units_capped": 2806.0,
+  "refund_raw_cny": 491184.15,
+  "refund_capped_cny": 484228.5,
+  "reasons_raw": {
+    "物流损坏": 88,
+    "重复下单": 82,
+    "不喜欢": 82,
+    "尺码": 76,
+    "质量": 72,
+    "七天无理由": 1,
+    "质量问题": 1
+  },
+  "reasons_clean": {
+    "物流损坏": 88,
+    "不喜欢": 83,
+    "重复下单": 82,
+    "尺码": 76,
+    "质量": 73
+  },
+  "inventory_skus": 40,
+  "sales_skus_raw": 61,
+  "sales_skus_after_merge": 60,
+  "missing_inventory_skus": [
+    "P041",
+    "P042",
+    "P043",
+    "P044",
+    "P045",
+    "P046",
+    "P047",
+    "P048",
+    "P049",
+    "P050",
+    "P051",
+    "P052",
+    "P053",
+    "P054",
+    "P055",
+    "P056",
+    "P057",
+    "P058",
+    "P059",
+    "P060"
+  ],
+  "same_code": {
+    "records": [
+      {
+        "product_id": "P005",
+        "product_name": "商品户外露营-5",
+        "cost_cny": "47.77",
+        "list_price_cny": "86.09",
+        "launch_date": "2024-03-27"
+      },
+      {
+        "product_id": "P005B",
+        "product_name": "商品户外露营-5",
+        "cost_cny": "47.77",
+        "list_price_cny": "86.09",
+        "launch_date": "2024-03-12"
+      }
+    ],
+    "cost_equal": true,
+    "price_equal": true
+  },
+  "ext_rows": 953,
+  "ext_date_range": [
+    "2026-12-01",
+    "2027-02-28"
+  ],
+  "ext_products": 60,
+  "ext_new_codes": [],
+  "ext_gmv_cny": 3440459.75
+}
